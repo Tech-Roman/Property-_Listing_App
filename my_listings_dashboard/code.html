@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PropSpace | My Listings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000000",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#89f5e7",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#818486",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "secondary-container": "#86f2e4",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#006a61",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f66",
+                    "inverse-primary": "#bec6e0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#131b2e",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#c4c7c9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "max-width": "1280px",
+                    "xs": "4px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "price-display": ["Montserrat"],
+                    "label-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "price-display": ["24px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-fav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-3 active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed text-3xl">real_estate_agent</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-primary-fixed tracking-tight">PropSpace</h1>
+</div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-semibold hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors" href="#">Feed</a>
+<a class="text-secondary dark:text-secondary-fixed font-semibold" href="#">My Listings</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-semibold hover:bg-surface-container-high px-3 py-2 rounded-lg transition-colors" href="#">Dashboard</a>
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-display-lg text-sm border-2 border-outline-variant">JD</div>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary dark:text-primary-fixed">notifications</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">My Property Portfolio</h2>
+<p class="text-on-surface-variant font-body-md">Manage and monitor your active real estate listings.</p>
+</div>
+<div class="hidden md:block">
+<button class="flex items-center gap-2 bg-secondary text-on-secondary px-6 py-3 rounded-xl font-label-lg active:scale-95 transition-transform shadow-md hover:shadow-lg">
+<span class="material-symbols-outlined">add</span>
+                    Add New Listing
+                </button>
+</div>
+</div>
+<!-- Filter Chips (Micro interaction) -->
+<div class="flex gap-3 mb-8 overflow-x-auto pb-2">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md">All (3)</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-md hover:bg-surface-container-highest transition-colors">Active</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-md hover:bg-surface-container-highest transition-colors">Drafts</button>
+<button class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full font-label-md hover:bg-surface-container-highest transition-colors">Pending</button>
+</div>
+<!-- Property List / Bento Grid Concept -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="listings-container">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden group">
+<div class="relative aspect-[4/3] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A luxurious modern architectural home with expansive floor-to-ceiling glass walls reflecting a vibrant sunset over a lush green landscape. The building features clean lines, white concrete slabs, and warm wood accents. The lighting is golden and dramatic, highlighting the premium finishes and sophisticated design of the property in a high-end Corporate Modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbbumMIDvVZZLsORmG3Ltb53Gx7MDB1ue8GmbE-YTnq3DVqptJ76yLYbEKy2klR-x_-Ur3t8TlCyf-fdUcjwLzSZ1f0iQZewD7mfQsQ0PheqW1Yr2y1ye_30t2iDWBAP172QxxfKhvsQUJKgibPkZsig017nkNVksFTmzBoT2megi4KltLmk1WGqyteelE_ZCVRY37yagoEg3pWuy-ZQEy-0Uidi6vPtb4hRD6BYIccxlY9GoGiV3KgqYFoOgvyHgBb4iNUVQSk2Qv"/>
+<div class="absolute top-3 left-3 bg-secondary/90 text-white px-3 py-1 rounded-full font-label-md text-[10px] tracking-wider uppercase">Active</div>
+<button class="absolute top-3 right-3 glass-fav w-10 h-10 rounded-full flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-on-surface truncate pr-2">Skyline Penthouse</h3>
+<p class="font-price-display text-secondary">$2,450,000</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Upper East Side, NY</span>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex gap-4 text-on-surface-variant font-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span>3</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span>2</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">square_foot</span>2.4k</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-lg" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container transition-colors rounded-lg" onclick="deleteCard(this)" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden group">
+<div class="relative aspect-[4/3] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="An elegant, minimalist Scandinavian-inspired interior of a high-end apartment. Large windows frame a city skyline at dusk. The furniture is high-end, featuring neutral tones, natural wood textures, and soft grey upholstery. Pristine white walls and light oak flooring create a sense of spaciousness and tranquility. The mood is sophisticated and clean, perfectly capturing an aspirational urban living space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIaFpHpvw_o9eCI_1LZCyyw44C-gq8zEQG4jGAppT1XSKzm-R4r2wyOp45Xr4TVLruj2TOfG7deX4cgIEnjpneu4rQZananrwTh5yd1JuT_B0SO6EH7YQhQKtvsJYSIzyi9hZurEM39Aeuw3Y9gsUYzA5LnngaYvk1Oa0nS4xskiWfrb8NN05G-NRfna74AvF9Wul6YFSBOPf2r6TNFR6Cn5KE2X33vQcpXHlfxTKSndqCrGHYufNsl4D8qqBGasw4w52yFlC3rrv1"/>
+<div class="absolute top-3 left-3 bg-secondary/90 text-white px-3 py-1 rounded-full font-label-md text-[10px] tracking-wider uppercase">Active</div>
+<button class="absolute top-3 right-3 glass-fav w-10 h-10 rounded-full flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-on-surface truncate pr-2">The Glass Pavilion</h3>
+<p class="font-price-display text-secondary">$1,890,000</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Beverly Hills, CA</span>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex gap-4 text-on-surface-variant font-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span>4</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span>3</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">square_foot</span>3.1k</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-lg" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container transition-colors rounded-lg" onclick="deleteCard(this)" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden group">
+<div class="relative aspect-[4/3] w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A sprawling coastal villa overlooking the Mediterranean sea. The architecture blends traditional white-washed walls with modern infinity pool designs. Bright turquoise water contrasts with the pure white stone deck. The atmosphere is breezy, sunny, and intensely luxurious. Lush bougainvillea adds a pop of vibrant pink against the deep blue sky. Corporate modern minimalist photography with sharp focus and clean composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAkmzL3q4j15pk7UXqXNCOX8L4vJYcWWAZkwEcQPwTxqyEqe_IQr6-Tnbxw9t-sK1XufeRKh2eEDyadJDmMBsEG7deosY4x0x21lgy69_Li3-5Jf2leTl6wmn-9xn4oPKXqLSPGFyBT0CtP6eo-8Ck9o8pO7kiaok36K6Z3NqOJIshq3jauLxAiFR4igVII8WAGpvFIDe5mP1Z1YrlX8FVqCLC0Uu1MYzDyFIH7dh9yriemGZQ0esC1at-_Zt0wn4Yp4weja2zOzZj"/>
+<div class="absolute top-3 left-3 bg-on-surface-variant text-white px-3 py-1 rounded-full font-label-md text-[10px] tracking-wider uppercase">Draft</div>
+<button class="absolute top-3 right-3 glass-fav w-10 h-10 rounded-full flex items-center justify-center text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-on-surface truncate pr-2">Azure Coast Estate</h3>
+<p class="font-price-display text-secondary">$5,120,000</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Malibu, CA</span>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant">
+<div class="flex gap-4 text-on-surface-variant font-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bed</span>6</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">bathtub</span>5</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">square_foot</span>5.8k</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors rounded-lg" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container transition-colors rounded-lg" onclick="deleteCard(this)" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden by default, shown via JS if needed) -->
+<div class="hidden flex-col items-center justify-center py-24 text-center" id="empty-state">
+<div class="w-24 h-24 bg-surface-container-high rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-5xl">holiday_village</span>
+</div>
+<h3 class="font-headline-md text-on-surface mb-2">No listings yet, start by adding one!</h3>
+<p class="text-on-surface-variant font-body-md mb-8 max-w-sm">Your property portfolio is looking a bit empty. Create your first listing to reach thousands of potential buyers.</p>
+<button class="bg-secondary text-on-secondary px-8 py-3 rounded-xl font-label-lg shadow-md hover:shadow-lg transition-all active:scale-95" onclick="location.reload()">Create First Listing</button>
+</div>
+</main>
+<!-- FAB: Add New Listing -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-16 h-16 bg-secondary text-on-secondary rounded-2xl shadow-xl flex items-center justify-center z-50 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant dark:border-outline shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 h-16">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-md text-label-md">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed bg-secondary-container/20 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span class="font-label-md text-label-md">My Listings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant/70 hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        function deleteCard(btn) {
+            const card = btn.closest('[class*="bg-surface-container-lowest"]');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                card.remove();
+                checkEmptyState();
+            }, 300);
+        }
+
+        function checkEmptyState() {
+            const container = document.getElementById('listings-container');
+            const emptyState = document.getElementById('empty-state');
+            if (container.children.length === 0) {
+                container.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            }
+        }
+    </script>
+</body></html>

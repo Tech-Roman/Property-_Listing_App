@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PropSpace | Property Details</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000000",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#89f5e7",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#818486",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "secondary-container": "#86f2e4",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#006a61",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f66",
+                    "inverse-primary": "#bec6e0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#131b2e",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#c4c7c9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "max-width": "1280px",
+                    "xs": "4px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "price-display": ["Montserrat"],
+                    "label-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "price-display": ["24px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-low fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 group" onclick="history.back()">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="real_estate_agent">real_estate_agent</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary dark:text-primary-fixed tracking-tight">PropSpace</h1>
+</div>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg hover:text-secondary transition-colors" href="#">Feed</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg hover:text-secondary transition-colors" href="#">My Listings</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg hover:text-secondary transition-colors" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-lg hover:text-secondary transition-colors" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-16 pb-24 md:pb-12 max-w-max-width mx-auto">
+<!-- Hero Gallery Section (Bento Inspired) -->
+<section class="px-margin-mobile md:px-margin-desktop mt-4 md:mt-8">
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-3 h-[300px] md:h-[520px] rounded-2xl overflow-hidden shadow-md">
+<!-- Large Main Image -->
+<div class="md:col-span-2 md:row-span-2 relative group cursor-pointer overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" data-alt="A sprawling contemporary luxury mansion featuring floor-to-ceiling glass walls and clean architectural lines. The property is set against a vibrant sunset with warm golden hour lighting reflecting off an infinity pool. The aesthetic is high-end, minimalist, and corporate modern, using a color palette of deep blacks, pure whites, and sophisticated neutrals." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDL_JjeOjLiTI-v7eeNcNeRdDnNoTK7LtSLRO-2NAlG6nsY5Eb0dES5WidB_Bo29A8i5t__pIqaA4ynSfWNuPbc4eAPOlOjDLrCf89k2yBCFOclJSDgmT-ZLFdFHESfte6D4qlIB0NczxWxr-U19RQGJECp7CgsFvn2P1eNBEpX9waQEQvHdrPoJZSY_qZrU5vgjUS0F3mSzzC-jZEepnEuJ_FITg2gnn6MFxzUiLj7TX04q1EWIKNAz98Mo-A1bdEX_Uck5f1Omiwq')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+<span class="text-white font-label-lg">View Main Gallery</span>
+</div>
+</div>
+<!-- Secondary Top -->
+<div class="hidden md:block md:col-span-1 relative group cursor-pointer overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" data-alt="The minimalist interior of a high-end luxury kitchen featuring a massive marble island and integrated sleek black appliances. Large windows overlook a manicured lawn. The lighting is bright and airy, emphasizing the clean, corporate modern design and premium materials." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDF_oBWe1_qU0F6JRBC6Pce8t0wZ5dhBk2vlNTtQ4kTRtZeB3Rb5zx5BcfA1KyH4syYlLVuFrKiXOi55LnyZf5WfBqL6ffDEI8ZKi95tkk5GlN0RunGbl43xfbARYfeMeNIKy_Md-lBQcA68cA21yq-tSDzwA86An5HUxCG6feZwii_tSxWUvtCf0_poRby3Ivv-XGUWpSuWzpRQ4zy2Dxhs1y3MbYkvwIWECjrnEPihpOGbz9bKx_RLK1E4LvqeS6Vv077ZpjLrEAx')"></div>
+</div>
+<!-- Secondary Bottom -->
+<div class="hidden md:block md:col-span-1 relative group cursor-pointer overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" data-alt="A serene master bedroom with a minimalist aesthetic, featuring a king-size bed with crisp white linens and a large black accent wall. Soft morning light enters through sheer curtains, creating a calm and prestigious atmosphere consistent with a luxury property marketplace." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFjIr4N80PzbgQWVloLXfpM0os10pqVRKz6g-ax-vLTPUR4DdNDEWZrZqzROvZze5MQKTlG1BOEVTBVpplMBQ68rqPKfXTGEW7MMupESDc30Fl1MFndrUohSmxTzH7jyPcGqwFUnGT2TqNq2FuwSjJw9cB8sALBLQsl38KipoBh6jOx5RYSWb1pzl7U4fvwcfVAvzWquMQm5D1-YNJDXO4arqls0Eqi2e_qukm-XGRFp6tZ4qriVPgTskLbm5lIq5oI9EGGwPuEog5')"></div>
+</div>
+<!-- Tertiary (Last) -->
+<div class="hidden md:block md:col-span-1 md:row-span-2 relative group cursor-pointer overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle shot of a luxurious outdoor terrace with designer lounge furniture and a sunken fire pit. The scene is illuminated by architectural accent lighting against a twilight sky, conveying an aspirational and exclusive property lifestyle." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9Eorf33OToqJ1CZAo3moGkgl6UxAPlGYZM3Uc-onyiEIp7F95pQuy6dEJO97TfttabPNk40tl1YmP2Dy0gjiw8ZCO5LkTnNvJUA_fOAPdgh9Iocjn5IFHDWX2o4FrrW2yMAEMr-dUo9fCaVHjEvgg_6TsYpscdrJzMrECLKWtvaQ5J71yhN6Yd1-EmVZD_Ngn18TX8lXOFZI99fjwf3PltRvuhmclOUHo28GSAt8c--TLMqhI8qzUFOMcee5ASWuFcnxJBJUIICKC')"></div>
+<button class="absolute bottom-6 right-6 glass-panel px-4 py-2 rounded-lg border border-white/20 shadow-lg font-label-lg text-primary flex items-center gap-2 hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+                        Show All Photos
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<section class="px-margin-mobile md:px-margin-desktop mt-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Left Column: Details -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Header Info -->
+<div class="space-y-4">
+<div class="flex flex-wrap items-center gap-3">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary font-label-md rounded-full">Available</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant font-label-md rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">apartment</span> Apartment
+                        </span>
+</div>
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary leading-tight">Azure Horizon Penthouse</h2>
+<p class="flex items-center text-on-surface-variant font-body-md">
+<span class="material-symbols-outlined text-[20px] mr-1">location_on</span>
+                                88 Marina View, Coastal Heights, New York
+                            </p>
+</div>
+<div class="text-right hidden md:block">
+<p class="font-price-display text-price-display text-secondary">$4,250,000</p>
+<p class="text-on-surface-variant text-label-md mt-1">Estimated Tax: $12,400/yr</p>
+</div>
+</div>
+</div>
+<!-- Quick Specs -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">bed</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Bedrooms</p>
+<p class="font-headline-sm text-primary">4</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">bathtub</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Bathrooms</p>
+<p class="font-headline-sm text-primary">3.5</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">square_foot</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Area</p>
+<p class="font-headline-sm text-primary">3,450 sqft</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">floor</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Floor</p>
+<p class="font-headline-sm text-primary">Penthouse</p>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-4">
+<h3 class="font-headline-md text-primary">About this Property</h3>
+<div class="text-on-surface-variant font-body-md space-y-4 leading-relaxed">
+<p>Experience the pinnacle of urban luxury in this breathtaking four-bedroom penthouse located in the prestigious Coastal Heights district. Featuring expansive floor-to-ceiling windows, this residence offers 270-degree views of the city skyline and the marina.</p>
+<p>The interior boasts a custom-designed kitchen with Italian marble surfaces, smart home integration throughout, and a private elevator landing. The master suite includes a spa-like bathroom with a soaking tub overlooking the city lights.</p>
+</div>
+<button class="text-secondary font-label-lg flex items-center gap-1 hover:underline transition-all">
+                        Read more
+                        <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- Amenities -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-primary">Amenities &amp; Features</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-4 border border-outline-variant rounded-xl hover:border-secondary-fixed transition-colors group">
+<span class="material-symbols-outlined text-secondary" data-icon="pool">pool</span>
+<span class="font-body-md text-on-surface-variant">Infinity Swimming Pool</span>
+</div>
+<div class="flex items-center gap-3 p-4 border border-outline-variant rounded-xl hover:border-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="fitness_center">fitness_center</span>
+<span class="font-body-md text-on-surface-variant">Private Gym &amp; Spa</span>
+</div>
+<div class="flex items-center gap-3 p-4 border border-outline-variant rounded-xl hover:border-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="local_parking">local_parking</span>
+<span class="font-body-md text-on-surface-variant">Valet Parking Service</span>
+</div>
+<div class="flex items-center gap-3 p-4 border border-outline-variant rounded-xl hover:border-secondary-fixed transition-colors">
+<span class="material-symbols-outlined text-secondary" data-icon="security">security</span>
+<span class="font-body-md text-on-surface-variant">24/7 Concierge &amp; Security</span>
+</div>
+</div>
+</div>
+<!-- Location Map -->
+<div class="space-y-4">
+<h3 class="font-headline-md text-primary">The Location</h3>
+<div class="relative w-full h-[240px] rounded-2xl overflow-hidden border border-outline-variant shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist architectural map visualization of a prestigious neighborhood in New York City. The map style is corporate and elegant, using soft grays, whites, and Navy blue highlights for key landmarks. The lighting is bright and high-key, maintaining the light-mode aesthetic of the brand." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZ3_7cXMbjd7etzo_qvnuEjggsiricjiGU3OBfrGOKA_CFKjrKrV4TeQwzZVBv4SsuoCLceydlJ72196O7RKZ2nGKPrE0qNLL3zFvMOTCrjikNZ3JgvnvaVlznawk0eeq3WN9n0V5Pu9425SXNnWTq5erurRMiJ5yy_1J-EqxKEg8xcK3CYhLKuhfBWWnPvsFv5JZPDCPQ3f3rN4Bvw2SThEIRGksO1rP_I0j98bOGOUgUNa0ff8UdRN9grpdL0oP8S30QpfVTsZk"/>
+<div class="absolute bottom-4 left-4 glass-panel px-4 py-2 rounded-lg shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">explore</span>
+<span class="text-label-md font-semibold">Coastal Heights District</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar Actions -->
+<div class="space-y-6">
+<!-- Sticky Action Card -->
+<div class="sticky top-24 space-y-6">
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant shadow-[0px_8px_24px_rgba(15,23,42,0.08)]">
+<div class="mb-6 block md:hidden">
+<p class="font-price-display text-[28px] text-secondary">$4,250,000</p>
+</div>
+<div class="space-y-4">
+<button class="w-full h-14 bg-secondary text-on-secondary font-label-lg rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">event_available</span>
+                                Book Viewing
+                            </button>
+<button class="w-full h-14 border-2 border-primary text-primary font-label-lg rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">chat</span>
+                                Contact Agent
+                            </button>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a real estate agent, a middle-aged woman with a warm smile, wearing a professional navy blue suit. The background is a blurred office environment. High-quality corporate photography style with natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR3FhNMm2E_IpGYG4VE73_1B0ZjZ49I6A7GHpC7JU5fTHmiPdqQZ2YITlLB2GI1nSsMLoZyByGHbdZjeE7rISj3Te6HL23BDe_AIaXFWYRUg_J8j7TzJ6FLwhlC0ZDPYrY6zR8McGjKq5ZhidXi1lQIsLag09TtoTQDAgyVMO1AQC_KS12mBv5Kx_x4uCKWWJdFKBKvbXjTzGvZKkhkrAgRlRrYIxCAklUPXEX8fjy52m2uncTH97TciWOhoTDaQOoyHlMi8zm7r1p"/>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant">Listing Agent</p>
+<p class="font-headline-sm text-primary">Elena Rodriguez</p>
+<p class="text-label-md text-secondary font-semibold">Elite Estates NYC</p>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<p class="text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                                Verified Property &amp; Owner
+                            </p>
+<p class="text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                                Listed 3 days ago
+                            </p>
+</div>
+</div>
+<!-- Market Insights -->
+<div class="bg-surface-container/30 p-6 rounded-2xl border border-outline-variant/50">
+<h4 class="font-label-lg text-primary mb-4">Market Insights</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-label-md text-on-surface-variant">Price / sqft</span>
+<span class="text-label-md font-bold text-primary">$1,231</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-md text-on-surface-variant">Neighborhood Trend</span>
+<span class="text-label-md font-bold text-secondary-fixed-dim bg-secondary/80 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +4.2%
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+<div class="flex justify-around items-center pt-2 pb-safe px-4 h-16">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 font-label-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Feed</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary bg-secondary-container/20 rounded-xl px-3 py-1 font-label-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>My Listings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 font-label-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 font-label-md active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</button>
+</div>
+</nav>
+<script>
+        // Simple Interaction logic for Micro-animations
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                // Add hover state if needed via JS
+            });
+        });
+
+        // Sticky header transparency logic
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>PropSpace | Property Feed</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000000",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#89f5e7",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#818486",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "secondary-container": "#86f2e4",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#006a61",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f66",
+                    "inverse-primary": "#bec6e0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#131b2e",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#c4c7c9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "max-width": "1280px",
+                    "xs": "4px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "price-display": ["Montserrat"],
+                    "label-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "price-display": ["24px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f0f3f8 25%, #e2e8f0 50%, #f0f3f8 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- Top App Bar (Shared Component Anchor) -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="real_estate_agent">real_estate_agent</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">PropSpace</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-margin-mobile">
+<!-- Search & Filter Bar -->
+<section class="mb-lg">
+<div class="flex gap-2 items-center">
+<div class="relative flex-1 group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-secondary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md shadow-sm" placeholder="Search properties..." type="text"/>
+</div>
+<button class="flex items-center justify-center bg-white border border-outline-variant rounded-xl p-3 shadow-sm hover:bg-surface-container-low active:scale-95 transition-all" onclick="toggleFilterModal()">
+<span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+</button>
+</div>
+</section>
+<!-- Category Quick Filters -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar mb-lg -mx-margin-mobile px-margin-mobile">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-secondary text-white font-label-lg shadow-md">All Properties</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-lg hover:bg-surface-container-low transition-colors">Popular</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-lg hover:bg-surface-container-low transition-colors">Newly Added</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-lg hover:bg-surface-container-low transition-colors">Price Drop</button>
+</div>
+<!-- Property List Feed -->
+<div class="flex flex-col gap-lg" id="property-feed">
+<!-- Property Card 1 -->
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.05)] hover:shadow-[0px_12px_24px_rgba(15,23,42,0.1)] transition-shadow duration-300">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sun-drenched, high-end modern luxury apartment in San Francisco with floor-to-ceiling windows overlooking the city skyline. The interior is minimalist with white oak flooring and designer furniture. The lighting is warm and golden-hour natural light, creating a sophisticated and aspirational corporate modern feel. Sharp focus and cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuj4Ac7vXOqu-VmQ9we2d8Y5Wyr14HT7Owpb_6LqRISMeX65l4P8m694xkYTMOGz9k3yh8TUJDfnG9h7mQdmq5jQOTWwkQWarAiGF3R8jjAs4yKKrKEwHAvAn4H_tgx8Ib6L9hipYSETkz-R5P_fayaMZplGdORw0N3hVf9MzbQyberWi9lLcM8khCrUpgOAW-YM3-nVmKo9f9K2sVRHZL7OA9izhPo3C1NNHFgtaLONF3xoNFvfg1994Q3VAYZAjBjU56ldkEtjF7"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="glass-badge px-3 py-1 rounded-full text-secondary font-label-md uppercase tracking-wider">Apartment</span>
+</div>
+<button class="absolute top-3 right-3 glass-badge w-9 h-9 flex items-center justify-center rounded-full text-error active:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-1">Modern Luxury Apartment</h2>
+<span class="font-price-display text-price-display text-secondary">$2,500<span class="text-xs font-normal">/mo</span></span>
+</div>
+<div class="flex items-center text-on-surface-variant gap-1 mb-3">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<p class="font-body-sm text-body-sm">San Francisco, CA</p>
+</div>
+<div class="flex items-center gap-4 border-t border-outline-variant pt-3 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
+<span class="font-label-md">2 Beds</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
+<span class="font-label-md">2 Baths</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="square_foot">square_foot</span>
+<span class="font-label-md">1,240 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.05)]">
+<div class="relative h-56 w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="An architectural masterpiece of a house located in a quiet, lush green suburb. The design features clean lines, glass walls, and a beautiful pool in the foreground reflecting the evening twilight sky. Corporate modern style, emphasizing luxury, safety, and prestige. High-quality professional architectural photography with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5S2tdjTa4cl7YN3hoEgO-hemlTO45btwx5u5q_nO_k84O2jCOm7jDkiDMLw9efdk9JDTtPggzXEUOoEW-f1R0QMQs9o0Y7Qmv6OfKb74wJcIwensxt-BuG3JsBWoZn5f4jCEZ2LqJ4-lXo_1CoY2wZLU9Ku1glVW-UxUcOWI1nKrG4STF2ezWTq8usmS0CpkSr_CmXhphP7bpzjun9YWcMO-FZh0N44yDKzbsAhPpFe12jdIPxZlcX_QE6a9Pi4Hb3c4ggXkoJExh"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="glass-badge px-3 py-1 rounded-full text-secondary font-label-md uppercase tracking-wider">House</span>
+</div>
+<button class="absolute top-3 right-3 glass-badge w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant active:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<h2 class="font-headline-sm text-headline-sm text-on-background line-clamp-1">Serene Suburb Mansion</h2>
+<span class="font-price-display text-price-display text-secondary">$4,800<span class="text-xs font-normal">/mo</span></span>
+</div>
+<div class="flex items-center text-on-surface-variant gap-1 mb-3">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<p class="font-body-sm text-body-sm">Palo Alto, CA</p>
+</div>
+<div class="flex items-center gap-4 border-t border-outline-variant pt-3 text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
+<span class="font-label-md">4 Beds</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="bathtub">bathtub</span>
+<span class="font-label-md">3 Baths</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg" data-icon="square_foot">square_foot</span>
+<span class="font-label-md">2,800 sqft</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Loading State -->
+<div class="flex flex-col gap-lg" id="loading-skeleton">
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-sm opacity-60">
+<div class="loading-shimmer h-56 w-full"></div>
+<div class="p-4">
+<div class="flex justify-between items-center mb-4">
+<div class="loading-shimmer h-6 w-1/2 rounded"></div>
+<div class="loading-shimmer h-6 w-1/4 rounded"></div>
+</div>
+<div class="loading-shimmer h-4 w-1/3 rounded mb-4"></div>
+<div class="flex gap-4 border-t border-outline-variant pt-3">
+<div class="loading-shimmer h-4 w-12 rounded"></div>
+<div class="loading-shimmer h-4 w-12 rounded"></div>
+<div class="loading-shimmer h-4 w-12 rounded"></div>
+</div>
+</div>
+</div>
+<div class="text-center py-4 text-on-surface-variant font-label-md italic animate-pulse">
+                    Loading more properties...
+                </div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Anchor) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_12px_rgba(15,23,42,0.05)] md:hidden">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-2 pb-safe px-4 h-20">
+<!-- Feed (Active) -->
+<a class="flex flex-col items-center justify-center text-secondary bg-secondary-container/20 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-md text-label-md">Feed</span>
+</a>
+<!-- My Listings -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md">My Listings</span>
+</a>
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Filter Modal Overlay -->
+<div class="fixed inset-0 z-[60] hidden" id="filter-modal">
+<div class="absolute inset-0 bg-primary/40 backdrop-blur-sm" onclick="toggleFilterModal()"></div>
+<div class="absolute bottom-0 left-0 w-full bg-white rounded-t-3xl p-margin-mobile shadow-2xl transition-transform translate-y-0 duration-300">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full mx-auto mb-6"></div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Filter Search</h3>
+<button class="text-on-surface-variant" onclick="toggleFilterModal()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Filter Fields -->
+<div class="flex flex-col gap-6 mb-8">
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-2">City</label>
+<select class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl focus:border-secondary outline-none font-body-md">
+<option>San Francisco, CA</option>
+<option>Los Angeles, CA</option>
+<option>New York, NY</option>
+<option>Miami, FL</option>
+<option>Austin, TX</option>
+</select>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label-lg text-on-surface-variant">Price Range</label>
+<span class="text-secondary font-label-md">$1,500 - $5,000+</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-secondary" max="10000" min="1000" step="100" type="range"/>
+<div class="flex justify-between mt-1 text-xs text-outline">
+<span>$1,000</span>
+<span>$10,000</span>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-on-surface-variant mb-3">Property Type</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 px-2 border border-secondary bg-secondary-container/20 text-secondary rounded-xl text-center font-label-md">Apartment</button>
+<button class="py-3 px-2 border border-outline-variant text-on-surface-variant rounded-xl text-center font-label-md">House</button>
+<button class="py-3 px-2 border border-outline-variant text-on-surface-variant rounded-xl text-center font-label-md">Studio</button>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-3 pb-4">
+<button class="flex-1 py-4 text-on-surface-variant font-label-lg border border-outline-variant rounded-xl hover:bg-surface-container-low" onclick="toggleFilterModal()">Reset</button>
+<button class="flex-[2] py-4 bg-secondary text-white font-label-lg rounded-xl shadow-lg active:scale-95 transition-all" onclick="toggleFilterModal()">Apply Filters</button>
+</div>
+</div>
+</div>
+<script>
+        function toggleFilterModal() {
+            const modal = document.getElementById('filter-modal');
+            const body = document.body;
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                body.style.overflow = 'auto';
+            }
+        }
+
+        // Simple interaction for like buttons
+        document.querySelectorAll('[data-icon="favorite"]').forEach(btn => {
+            btn.parentElement.addEventListener('click', (e) => {
+                e.preventDefault();
+                const icon = btn;
+                const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                if (!isFilled) {
+                    icon.parentElement.classList.add('text-error');
+                    icon.parentElement.classList.remove('text-on-surface-variant');
+                } else {
+                    icon.parentElement.classList.remove('text-error');
+                    icon.parentElement.classList.add('text-on-surface-variant');
+                }
+            });
+        });
+
+        // Simulating infinite scroll / loading disappearance
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const skeleton = document.getElementById('loading-skeleton');
+                // We keep it there for visual reference as requested "handled gracefully"
+                // But in a real app, you'd hide it once data loads.
+            }, 2000);
+        });
+    </script>
+</body></html>

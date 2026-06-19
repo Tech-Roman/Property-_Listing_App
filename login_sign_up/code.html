@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PropSpace | Secure Authentication</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#000000",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#89f5e7",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-container": "#818486",
+                    "tertiary": "#000000",
+                    "outline": "#76777d",
+                    "secondary-container": "#86f2e4",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#006a61",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f66",
+                    "inverse-primary": "#bec6e0",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-variant": "#d3e4fe",
+                    "outline-variant": "#c6c6cd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#e0e3e5",
+                    "primary-container": "#131b2e",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "on-surface": "#0b1c30",
+                    "tertiary-fixed-dim": "#c4c7c9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "margin-mobile": "20px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "max-width": "1280px",
+                    "xs": "4px",
+                    "xxl": "48px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "price-display": ["Montserrat"],
+                    "label-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-md": ["Montserrat"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "price-display": ["24px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .auth-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Header / TopAppBar Mockup (Following JSON guidelines but tailored for Auth focus) -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-custom border-b border-outline-variant">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-max-width mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="real_estate_agent">real_estate_agent</span>
+<span class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight">PropSpace</span>
+</div>
+<div class="hidden md:flex gap-6">
+<a class="font-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</header>
+<main class="min-h-screen pt-16 flex items-center justify-center relative overflow-hidden">
+<!-- Atmospheric Background Elements -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40">
+<div class="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[10%] left-[10%] w-[400px] h-[400px] bg-primary-fixed/30 rounded-full blur-[100px]"></div>
+</div>
+<div class="w-full max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center gap-xl md:gap-xxl">
+<!-- Left Side: Narrative/Brand Value (Desktop Only) -->
+<div class="hidden md:flex flex-col flex-1 gap-lg">
+<h1 class="font-display-lg text-display-lg text-on-background max-w-md">
+                    Secure access to your <span class="text-secondary">premium</span> property portfolio.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
+                    Experience the precision of high-end real estate management with military-grade security.
+                </p>
+<div class="flex flex-col gap-md mt-base">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<div>
+<p class="font-label-lg text-on-surface">End-to-End Encryption</p>
+<p class="font-body-sm text-on-surface-variant">Your data remains yours, always.</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</div>
+<div>
+<p class="font-label-lg text-on-surface">Instant Portfolio Sync</p>
+<p class="font-body-sm text-on-surface-variant">Real-time market updates and analytics.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Auth Form -->
+<div class="w-full md:w-[480px] z-10">
+<div class="auth-card bg-surface-container-lowest border border-outline-variant p-lg md:p-xl rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.05)]">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant mb-lg">
+<button class="flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-secondary text-primary" id="loginTab">Login</button>
+<button class="flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-transparent text-on-surface-variant hover:text-primary" id="signupTab">Sign Up</button>
+</div>
+<div id="authContent">
+<!-- Login Form -->
+<form class="space-y-lg animate-in fade-in duration-500" id="loginForm">
+<div class="space-y-xs">
+<label class="font-label-lg text-on-surface" for="email">Email Address</label>
+<div class="relative group">
+<input class="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40" id="email" placeholder="name@company.com" required="" type="email"/>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors" data-icon="mail">mail</span>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-on-surface" for="password">Password</label>
+<a class="font-label-md text-secondary hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<input class="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary" id="remember" type="checkbox"/>
+<label class="font-body-sm text-on-surface-variant select-none" for="remember">Remember this device for 30 days</label>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-lg py-md rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-md" type="submit">
+                                Sign In to PropSpace
+                            </button>
+</form>
+<!-- Social Login -->
+<div class="mt-xl space-y-lg">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-label-md">
+<span class="bg-surface-container-lowest px-md text-on-surface-variant">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-sm py-md border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<svg class="w-5 h-5" viewbox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path></svg>
+<span class="font-label-lg">Google</span>
+</button>
+<button class="flex items-center justify-center gap-sm py-md border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"></path></svg>
+<span class="font-label-lg">Facebook</span>
+</button>
+</div>
+</div>
+<!-- Trusted Badge -->
+<div class="mt-xl pt-lg border-t border-outline-variant/50 flex items-center justify-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="verified_user">verified_user</span>
+<p class="font-label-md text-on-surface-variant/60 tracking-wider uppercase">Trusted by 10k+ Luxury Investors</p>
+</div>
+</div>
+</div>
+<p class="mt-lg text-center font-body-sm text-on-surface-variant">
+                    By accessing PropSpace, you agree to our <a class="text-secondary font-semibold hover:underline" href="#">Terms of Service</a> and <a class="text-secondary font-semibold hover:underline" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</div>
+</main>
+<!-- Footer Security Banner -->
+<footer class="w-full py-base bg-surface-container-low mt-auto">
+<div class="max-w-max-width mx-auto px-margin-mobile flex justify-center gap-xl text-on-surface-variant/40 text-[10px] font-semibold uppercase tracking-widest">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+<span>256-bit AES Encryption</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm" data-icon="gpp_good">gpp_good</span>
+<span>PCI DSS Compliant</span>
+</div>
+<div class="hidden md:flex items-center gap-sm">
+<span class="material-symbols-outlined text-sm" data-icon="fingerprint">fingerprint</span>
+<span>Biometric Ready</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Interaction Logic
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const authContent = document.getElementById('authContent');
+        const loginForm = document.getElementById('loginForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.className = "flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-secondary text-primary";
+            signupTab.className = "flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-transparent text-on-surface-variant hover:text-primary";
+            // In a real app, swap content components here
+        });
+
+        signupTab.addEventListener('click', () => {
+            signupTab.className = "flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-secondary text-primary";
+            loginTab.className = "flex-1 pb-4 text-center font-label-lg transition-all border-b-2 border-transparent text-on-surface-variant hover:text-primary";
+            // Logic to show signup form
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span> Authenticating...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Welcome Back!';
+                btn.classList.remove('bg-secondary');
+                btn.classList.add('bg-on-secondary-container');
+                setTimeout(() => {
+                    alert('Login Simulation Successful. Redirecting to Feed...');
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-on-secondary-container', 'opacity-80', 'pointer-events-none');
+                    btn.classList.add('bg-secondary');
+                }, 1000);
+            }, 2000);
+        });
+
+        // Micro-interaction for input floating focus
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+    </script>
+</body></html>
