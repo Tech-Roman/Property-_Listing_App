@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 const Login = () => {
@@ -25,16 +25,11 @@ const Login = () => {
   }, [isLoginTab, setError]);
 
   useEffect(() => {
-    if (user) {
-      navigate('/feed');
-    }
+    if (user) navigate('/feed');
   }, [user, navigate]);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.id]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
   const validateForm = () => {
@@ -64,7 +59,6 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-
     setLoading(true);
     try {
       if (isLoginTab) {
@@ -81,248 +75,249 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface-bright text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container flex flex-col justify-between">
-      {/* Header */}
-      <header className="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-custom border-b border-outline-variant">
-        <div className="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-max-width mx-auto">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+
+      {/* ── Header ─────────────────────────────────────────────── */}
+      <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-6 h-16">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/feed')}>
-            <span className="material-symbols-outlined text-primary text-3xl">real_estate_agent</span>
-            <span className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight">PropSpace</span>
+            <span className="material-symbols-outlined text-3xl" style={{ color: '#006a61' }}>real_estate_agent</span>
+            <span className="text-2xl font-bold tracking-tight text-gray-900" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+              PropSpace
+            </span>
           </div>
-          <div className="hidden md:flex gap-6">
-            <span className="font-label-lg text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Privacy</span>
-            <span className="font-label-lg text-on-surface-variant cursor-pointer hover:text-primary transition-colors">Support</span>
+          <div className="hidden md:flex gap-6 text-sm font-semibold text-gray-500">
+            <span className="hover:text-gray-900 cursor-pointer transition-colors">Privacy</span>
+            <span className="hover:text-gray-900 cursor-pointer transition-colors">Support</span>
           </div>
         </div>
       </header>
 
-      {/* Main content */}
+      {/* ── Main ───────────────────────────────────────────────── */}
       <main className="flex-1 pt-24 pb-12 flex items-center justify-center relative overflow-hidden">
-        {/* Decorative Atmosphere Background Elements */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40">
-          <div className="absolute top-[10%] right-[10%] w-[500px] h-[500px] bg-secondary-container/20 rounded-full blur-[100px]"></div>
-          <div className="absolute bottom-[10%] left-[10%] w-[400px] h-[400px] bg-primary-fixed/30 rounded-full blur-[100px]"></div>
+
+        {/* Background blobs */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-10%] right-[-5%] w-96 h-96 rounded-full opacity-20 blur-3xl"
+               style={{ background: '#86f2e4' }} />
+          <div className="absolute bottom-[-10%] left-[-5%] w-80 h-80 rounded-full opacity-15 blur-3xl"
+               style={{ background: '#dae2fd' }} />
         </div>
 
-        <div className="w-full max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center gap-xl md:gap-xxl z-10">
-          {/* Left Side: Brand Value (Desktop Only) */}
-          <div className="hidden md:flex flex-col flex-1 gap-lg text-left">
-            <h1 className="font-display-lg text-display-lg text-on-background max-w-md">
-              Secure access to your <span className="text-secondary font-bold">premium</span> property portfolio.
-            </h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
-              Experience the precision of high-end real estate management with secure authentication state.
-            </p>
-            <div className="flex flex-col gap-md mt-base">
-              <div className="flex items-center gap-md">
-                <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
-                  <span className="material-symbols-outlined">shield</span>
+        <div className="relative w-full max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+
+          {/* ── Left panel (desktop only) ─────────────────────── */}
+          <div className="hidden md:flex flex-col flex-1 gap-8">
+            <div>
+              <p className="text-sm font-bold tracking-widest uppercase mb-4" style={{ color: '#006a61' }}>
+                SECURE ACCESS
+              </p>
+              <h1 className="text-5xl font-bold leading-tight text-gray-900 mb-4"
+                  style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                Your premium<br />
+                <span style={{ color: '#006a61' }}>property</span> portfolio,<br />
+                secured.
+              </h1>
+              <p className="text-lg text-gray-500 leading-relaxed max-w-sm">
+                Experience precision real estate management with bank-grade authentication.
+              </p>
+            </div>
+
+            {/* Feature list */}
+            <div className="flex flex-col gap-4">
+              {[
+                { icon: 'shield', label: 'End-to-End Encryption', sub: 'Your data remains yours, always.' },
+                { icon: 'speed',  label: 'Instant Portfolio Sync', sub: 'Real-time market updates and listings.' },
+                { icon: 'verified_user', label: 'Verified Listings', sub: 'Every property vetted by our team.' },
+              ].map(({ icon, label, sub }) => (
+                <div key={label} className="flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+                       style={{ background: '#86f2e4' }}>
+                    <span className="material-symbols-outlined text-xl" style={{ color: '#006a61' }}>{icon}</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900 text-sm">{label}</p>
+                    <p className="text-gray-500 text-xs">{sub}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-label-lg text-on-surface">End-to-End Encryption</p>
-                  <p className="font-body-sm text-on-surface-variant">Your data remains yours, always.</p>
-                </div>
+              ))}
+            </div>
+
+            {/* Social proof */}
+            <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
+              <div className="flex -space-x-2">
+                {['#006a61','#0b1c30','#565e74'].map((c, i) => (
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-bold"
+                       style={{ background: c }}>
+                    {['AV','JD','MK'][i]}
+                  </div>
+                ))}
               </div>
-              <div className="flex items-center gap-md">
-                <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
-                  <span className="material-symbols-outlined">speed</span>
-                </div>
-                <div>
-                  <p className="font-label-lg text-on-surface">Instant Portfolio Sync</p>
-                  <p className="font-body-sm text-on-surface-variant">Real-time market updates and listings.</p>
-                </div>
-              </div>
+              <p className="text-sm text-gray-500">
+                Trusted by <strong className="text-gray-900">10,000+</strong> luxury investors
+              </p>
             </div>
           </div>
 
-          {/* Right Side: Auth Form */}
-          <div className="w-full md:w-[480px]">
-            <div className="auth-card bg-surface-container-lowest border border-outline-variant p-lg md:p-xl rounded-xl shadow-[0px_4px_12px_rgba(15,23,42,0.05)]">
+          {/* ── Auth card ─────────────────────────────────────── */}
+          <div className="w-full md:w-[460px] shrink-0">
+            <div className="bg-white border border-gray-200 rounded-2xl shadow-xl p-8">
+
               {/* Tabs */}
-              <div className="flex border-b border-outline-variant mb-lg">
-                <button
-                  type="button"
-                  className={`flex-1 pb-4 text-center font-label-lg transition-all border-b-2 ${
-                    isLoginTab
-                      ? 'border-secondary text-primary font-bold'
-                      : 'border-transparent text-on-surface-variant hover:text-primary'
-                  }`}
-                  onClick={() => setIsLoginTab(true)}
-                >
-                  Login
-                </button>
-                <button
-                  type="button"
-                  className={`flex-1 pb-4 text-center font-label-lg transition-all border-b-2 ${
-                    !isLoginTab
-                      ? 'border-secondary text-primary font-bold'
-                      : 'border-transparent text-on-surface-variant hover:text-primary'
-                  }`}
-                  onClick={() => setIsLoginTab(false)}
-                >
-                  Sign Up
-                </button>
+              <div className="flex border-b border-gray-200 mb-6">
+                {['Login', 'Sign Up'].map((tab, i) => {
+                  const active = (i === 0) === isLoginTab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setIsLoginTab(i === 0)}
+                      className={`flex-1 pb-4 text-sm font-semibold border-b-2 transition-all ${
+                        active
+                          ? 'border-[#006a61] text-gray-900'
+                          : 'border-transparent text-gray-400 hover:text-gray-700'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Form Content */}
-              <form className="space-y-4 text-left" onSubmit={handleSubmit}>
-                {/* Visual Feedback for Errors */}
-                {(validationError || error) && (
-                  <div className="p-4 bg-error-container text-on-error-container rounded-lg font-body-sm flex items-start gap-2 border border-error/20">
-                    <span className="material-symbols-outlined text-error">error</span>
-                    <span>{validationError || error}</span>
-                  </div>
-                )}
+              {/* Error banner */}
+              {(validationError || error) && (
+                <div className="mb-4 p-3 rounded-xl border flex items-start gap-2 text-sm"
+                     style={{ background: '#ffdad6', borderColor: '#ba1a1a22', color: '#93000a' }}>
+                  <span className="material-symbols-outlined text-base shrink-0" style={{ color: '#ba1a1a' }}>error</span>
+                  <span>{validationError || error}</span>
+                </div>
+              )}
 
-                {/* Sign up extra fields */}
+              <form className="space-y-4" onSubmit={handleSubmit}>
+
+                {/* Sign-up extra fields */}
                 {!isLoginTab && (
                   <>
-                    <div className="space-y-xs">
-                      <label className="font-label-lg text-on-surface" htmlFor="username">Username</label>
-                      <div className="relative group">
-                        <input
-                          id="username"
-                          type="text"
-                          className="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40"
-                          placeholder="johndoe"
-                          value={formData.username}
-                          onChange={handleChange}
-                          required
-                        />
-                        <span className="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant">person</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-xs">
-                      <label className="font-label-lg text-on-surface" htmlFor="name">Full Name</label>
-                      <div className="relative group">
-                        <input
-                          id="name"
-                          type="text"
-                          className="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40"
-                          placeholder="John Doe"
-                          value={formData.name}
-                          onChange={handleChange}
-                          required
-                        />
-                        <span className="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant">badge</span>
-                      </div>
-                    </div>
+                    <Field id="username" label="Username" type="text" placeholder="johndoe"
+                           icon="person" value={formData.username} onChange={handleChange} />
+                    <Field id="name" label="Full Name" type="text" placeholder="John Doe"
+                           icon="badge" value={formData.name} onChange={handleChange} />
                   </>
                 )}
 
-                <div className="space-y-xs">
-                  <label className="font-label-lg text-on-surface" htmlFor="email">Email Address</label>
-                  <div className="relative group">
-                    <input
-                      id="email"
-                      type="email"
-                      className="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40"
-                      placeholder="name@company.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                    <span className="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
-                  </div>
-                </div>
+                <Field id="email" label="Email Address" type="email" placeholder="name@company.com"
+                       icon="mail" value={formData.email} onChange={handleChange} />
 
-                <div className="space-y-xs">
-                  <div className="flex justify-between items-center">
-                    <label className="font-label-lg text-on-surface" htmlFor="password">Password</label>
-                    {isLoginTab && <span className="font-label-md text-secondary hover:underline cursor-pointer">Forgot Password?</span>}
+                {/* Password */}
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="block text-sm font-semibold text-gray-700" htmlFor="password">Password</label>
+                    {isLoginTab && (
+                      <span className="text-xs font-semibold cursor-pointer hover:underline" style={{ color: '#006a61' }}>
+                        Forgot Password?
+                      </span>
+                    )}
                   </div>
-                  <div className="relative group">
+                  <div className="relative">
                     <input
                       id="password"
                       type={showPassword ? 'text' : 'password'}
-                      className="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40"
+                      className="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 bg-gray-50 text-sm outline-none focus:border-[#006a61] focus:ring-2 focus:ring-[#006a61]/10 transition-all placeholder:text-gray-300"
                       placeholder="••••••••"
                       value={formData.password}
                       onChange={handleChange}
                       required
                     />
-                    <button
-                      type="button"
-                      className="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      <span className="material-symbols-outlined">{showPassword ? 'visibility' : 'visibility_off'}</span>
+                    <button type="button"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors"
+                      onClick={() => setShowPassword(!showPassword)}>
+                      <span className="material-symbols-outlined text-xl">
+                        {showPassword ? 'visibility' : 'visibility_off'}
+                      </span>
                     </button>
                   </div>
                 </div>
 
                 {!isLoginTab && (
-                  <div className="space-y-xs">
-                    <label className="font-label-lg text-on-surface" htmlFor="confirmPassword">Confirm Password</label>
-                    <div className="relative group">
-                      <input
-                        id="confirmPassword"
-                        type={showPassword ? 'text' : 'password'}
-                        className="w-full px-lg py-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/40"
-                        placeholder="••••••••"
-                        value={formData.confirmPassword}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-                  </div>
+                  <Field id="confirmPassword" label="Confirm Password" type={showPassword ? 'text' : 'password'}
+                         placeholder="••••••••" value={formData.confirmPassword} onChange={handleChange} />
                 )}
 
                 {isLoginTab && (
-                  <div className="flex items-center gap-sm">
-                    <input id="remember" type="checkbox" className="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" />
-                    <label className="font-body-sm text-on-surface-variant select-none cursor-pointer" htmlFor="remember">Remember this device for 30 days</label>
-                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" className="w-4 h-4 rounded accent-[#006a61]" />
+                    <span className="text-xs text-gray-500">Remember this device for 30 days</span>
+                  </label>
                 )}
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-secondary text-on-secondary font-label-lg py-md rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2 mt-4"
+                  className="w-full py-3.5 rounded-xl text-white text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md hover:brightness-110 mt-2"
+                  style={{ background: '#006a61' }}
                 >
                   {loading ? (
                     <>
-                      <span className="material-symbols-outlined animate-spin">progress_activity</span>
+                      <span className="material-symbols-outlined animate-spin text-xl">progress_activity</span>
                       Authenticating...
                     </>
-                  ) : isLoginTab ? (
-                    'Sign In to PropSpace'
-                  ) : (
-                    'Create Account'
-                  )}
+                  ) : isLoginTab ? 'Sign In to PropSpace' : 'Create Account'}
                 </button>
               </form>
 
-              {/* Trusted Badge */}
-              <div className="mt-xl pt-lg border-t border-outline-variant/50 flex items-center justify-center gap-md">
-                <span className="material-symbols-outlined text-on-surface-variant/40">verified_user</span>
-                <p className="font-label-md text-on-surface-variant/60 tracking-wider uppercase">Trusted by 10k+ Luxury Investors</p>
+              {/* Trust badge */}
+              <div className="mt-6 pt-6 border-t border-gray-100 flex items-center justify-center gap-2">
+                <span className="material-symbols-outlined text-gray-300">verified_user</span>
+                <p className="text-[10px] font-bold tracking-widest uppercase text-gray-300">
+                  Trusted by 10k+ Luxury Investors
+                </p>
               </div>
             </div>
           </div>
+
         </div>
       </main>
 
-      {/* Footer Security Banner */}
-      <footer className="w-full py-base bg-surface-container-low mt-auto">
-        <div className="max-w-max-width mx-auto px-margin-mobile flex justify-center gap-xl text-on-surface-variant/40 text-[10px] font-semibold uppercase tracking-widest">
-          <div className="flex items-center gap-sm">
-            <span className="material-symbols-outlined text-sm">lock</span>
-            <span>256-bit AES Encryption</span>
-          </div>
-          <div className="flex items-center gap-sm">
-            <span className="material-symbols-outlined text-sm">gpp_good</span>
-            <span>PCI DSS Compliant</span>
-          </div>
-          <div className="hidden md:flex items-center gap-sm">
-            <span className="material-symbols-outlined text-sm">fingerprint</span>
-            <span>Biometric Ready</span>
-          </div>
+      {/* ── Security footer ──────────────────────────────────── */}
+      <footer className="py-3 border-t border-gray-100 bg-white">
+        <div className="max-w-6xl mx-auto px-6 flex justify-center gap-8">
+          {[
+            { icon: 'lock', text: '256-bit AES Encryption' },
+            { icon: 'gpp_good', text: 'PCI DSS Compliant' },
+            { icon: 'fingerprint', text: 'Biometric Ready' },
+          ].map(({ icon, text }) => (
+            <div key={text} className="hidden md:flex items-center gap-1.5 text-gray-300">
+              <span className="material-symbols-outlined text-sm">{icon}</span>
+              <span className="text-[10px] font-bold tracking-widest uppercase">{text}</span>
+            </div>
+          ))}
         </div>
       </footer>
     </div>
   );
 };
+
+/* ── Reusable input field ─────────────────────────────────────── */
+const Field = ({ id, label, type = 'text', placeholder, icon, value, onChange }) => (
+  <div>
+    <label className="block text-sm font-semibold text-gray-700 mb-1" htmlFor={id}>{label}</label>
+    <div className="relative">
+      <input
+        id={id}
+        type={type}
+        className="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 bg-gray-50 text-sm outline-none focus:border-[#006a61] focus:ring-2 focus:ring-[#006a61]/10 transition-all placeholder:text-gray-300"
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        required
+      />
+      {icon && (
+        <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-xl text-gray-300">
+          {icon}
+        </span>
+      )}
+    </div>
+  </div>
+);
 
 export default Login;
